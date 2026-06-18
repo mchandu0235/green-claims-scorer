@@ -480,6 +480,102 @@ h1, h2, h3, h4, p {
   gap: 0.75rem;
 }
 
+.global-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.1rem;
+  margin-bottom: 1rem;
+  border-color: rgba(52, 211, 153, 0.25);
+}
+
+.global-search__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 180px;
+}
+
+.global-search__copy strong {
+  color: var(--green);
+}
+
+.global-search__copy span {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.global-search .claim-search__input {
+  flex: 1;
+  min-width: 220px;
+}
+
+.focus-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  border-color: rgba(56, 189, 248, 0.25);
+  background: rgba(56, 189, 248, 0.08);
+  font-size: 0.88rem;
+}
+
+.focus-banner strong {
+  color: #7dd3fc;
+}
+
+.focus-banner span {
+  color: var(--text-muted);
+}
+
+.claim-search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.claim-search__input {
+  flex: 1;
+  min-width: 220px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  border-radius: 0.85rem;
+  padding: 0.75rem 0.95rem;
+}
+
+.claim-search__input:focus {
+  outline: 2px solid rgba(52, 211, 153, 0.35);
+  border-color: rgba(52, 211, 153, 0.45);
+}
+
+.claim-search__btn {
+  white-space: nowrap;
+}
+
+.claim-search__empty {
+  color: var(--red);
+  font-size: 0.9rem;
+  margin: 0 0 0.75rem;
+}
+
+.claim-search__hint {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  margin: 0 0 0.85rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.75rem;
+  background: rgba(52, 211, 153, 0.08);
+  border: 1px solid rgba(52, 211, 153, 0.2);
+}
+
+.claim-card--highlight {
+  box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.55);
+}
+
 .claim-card {
   border: 1px solid var(--border);
   border-radius: 1rem;

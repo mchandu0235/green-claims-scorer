@@ -8,12 +8,15 @@ function formatCurrency(value) {
   }).format(value);
 }
 
-export default function ClaimCard({ claim, expanded, onToggle }) {
+export default function ClaimCard({ claim, expanded, highlighted, onToggle }) {
   const maxCo2 = Math.max(...claim.settlement_co2_options.map((o) => o.co2_avoided_kg), 1);
   const enrichment = claim.external_enrichment;
 
   return (
-    <article className={`claim-card ${claim.is_high_carbon ? "claim-card--alert" : ""}`}>
+    <article
+      id={`claim-${claim.claim_id}`}
+      className={`claim-card ${claim.is_high_carbon ? "claim-card--alert" : ""} ${highlighted ? "claim-card--highlight" : ""}`}
+    >
       <button type="button" className="claim-card__header" onClick={onToggle}>
         <div className="claim-card__id-block">
           <span className="claim-id">{claim.claim_id}</span>
