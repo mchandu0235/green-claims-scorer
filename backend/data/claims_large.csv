@@ -1,0 +1,201 @@
+claim_id,asset_type,repair_cost,settlement_type,location,vehicle_age_years,mileage,fuel_type
+L001,Electric Vehicle,22675,Write-off,"Norwich, NR1",3,51579,electric
+L002,Office HVAC (gas),30347,Replace,"Plymouth, PL1",,,
+L003,Petrol Car (2.0L),53450,Repair,"London, SE1",5,162127,petrol
+L004,Heat Pump,5770,Replace,"Norwich, NR1",,,
+L005,Gas Boiler (30kW),5504,Repair,"London, SE1",,,
+L006,Diesel Van,28923,Repair,"Manchester, M1",7,40353,diesel
+L007,Solar Panel Array,9565,Replace,"Liverpool, L1",,,
+L008,Heat Pump,5147,Repair,"London, E1",,,
+L009,Solar Panel Array,13701,Repair,"Norwich, NR1",,,
+L010,Petrol Car (2.0L),75938,Write-off,"London, SW1",6,76024,petrol
+L011,Electric Vehicle,32180,Repair,"Newcastle, NE1",3,112040,electric
+L012,Electric Vehicle,29017,Write-off,"Plymouth, PL1",3,155021,electric
+L013,Diesel Van,158470,Repair,"Birmingham, B1",9,161001,diesel
+L014,Solar Panel Array,9727,Write-off,"Cardiff, CF10",,,
+L015,Petrol Car (1.6L),11348,Repair,"Cardiff, CF10",12,97490,petrol
+L016,Electric Vehicle,25800,Repair,"Southampton, SO14",4,51603,electric
+L017,Electric Vehicle,27938,Repair,"Oxford, OX1",5,109895,electric
+L018,Petrol Car (1.6L),18703,Replace,"Manchester, M1",4,55066,petrol
+L019,Petrol Car (1.6L),13694,Replace,"Plymouth, PL1",12,137696,petrol
+L020,Gas Boiler (24kW),4541,Repair,"Oxford, OX1",,,
+L021,Solar Panel Array,17333,Repair,"Oxford, OX1",,,
+L022,Petrol Car (1.6L),21377,Rebuild,"Sheffield, S1",14,84045,petrol
+L023,Petrol Car (1.6L),20252,Replace,"Birmingham, B1",7,148080,petrol
+L024,Petrol Car (2.0L),56308,Replace,"Manchester, M1",5,99975,petrol
+L025,Solar Panel Array,19488,Repair,"London, E1",,,
+L026,Gas Boiler (24kW),2757,Replace,"Glasgow, G2",,,
+L027,Office HVAC (gas),48678,Repair,"London, SW1",,,
+L028,Gas Boiler (30kW),4075,Write-off,"Southampton, SO14",,,
+L029,Office HVAC (gas),48392,Write-off,"Sheffield, S1",,,
+L030,Electric Vehicle,29048,Replace,"Belfast, BT1",5,150679,electric
+L031,Diesel Van,17071,Replace,"Glasgow, G2",8,75323,diesel
+L032,Electric Vehicle,19001,Write-off,"London, SE1",2,23234,electric
+L033,Diesel Van,111671,Repair,"London, SW1",5,156356,diesel
+L034,Gas Boiler (30kW),5789,Write-off,"Cambridge, CB1",,,
+L035,Electric Vehicle,25328,Replace,"Leeds, LS1",5,122767,electric
+L036,Electric Vehicle,34731,Replace,"Aberdeen, AB10",2,30889,electric
+L037,Gas Boiler (24kW),3246,Repair,"Cardiff, CF10",,,
+L038,Petrol Car (2.0L),34398,Replace,"Nottingham, NG1",8,34761,petrol
+L039,Electric Vehicle,34988,Rebuild,"Oxford, OX1",2,39448,electric
+L040,Diesel Car (1.5L),42214,Repair,"Glasgow, G2",9,30370,diesel
+L041,Oil-fired Boiler,4653,Write-off,"London, SE1",,,
+L042,Electric Vehicle,34922,Repair,"Bristol, BS1",5,55579,electric
+L043,Office HVAC (gas),47865,Repair,"Leeds, LS1",,,
+L044,Hybrid Car (1.5L),37409,Repair,"Cardiff, CF10",7,56270,hybrid
+L045,Petrol Car (2.0L),16756,Replace,"Brighton, BN1",6,76657,petrol
+L046,Hybrid Car (1.5L),16868,Write-off,"Cambridge, CB1",3,124897,hybrid
+L047,Diesel Van,43822,Repair,"Cambridge, CB1",9,97361,diesel
+L048,Electric Vehicle,23100,Repair,"Newcastle, NE1",4,34016,electric
+L049,Gas Boiler (24kW),2720,Repair,"Exeter, EX1",,,
+L050,Diesel Van,142606,Repair,"Edinburgh, EH1",5,111869,diesel
+L051,Commercial Property,186343,Rebuild,"Nottingham, NG1",,,
+L052,Electric Vehicle,31891,Rebuild,"Norwich, NR1",4,42154,electric
+L053,Petrol Car (1.6L),18523,Repair,"Manchester, M1",5,86394,petrol
+L054,Gas Boiler (30kW),5469,Write-off,"Leeds, LS1",,,
+L055,Petrol Car (1.6L),9746,Repair,"Brighton, BN1",9,87530,petrol
+L056,Commercial Property,413232,Repair,"Cardiff, CF10",,,
+L057,Heat Pump,7268,Repair,"Nottingham, NG1",,,
+L058,Office HVAC (gas),28973,Repair,"Belfast, BT1",,,
+L059,Petrol Car (2.0L),14514,Write-off,"Oxford, OX1",10,25458,petrol
+L060,Commercial Property,119436,Write-off,"Leeds, LS1",,,
+L061,Commercial Property,136775,Rebuild,"Sheffield, S1",,,
+L062,Solar Panel Array,11302,Replace,"Birmingham, B1",,,
+L063,Oil-fired Boiler,4365,Replace,"Birmingham, B1",,,
+L064,Solar Panel Array,12226,Repair,"Plymouth, PL1",,,
+L065,Petrol Car (1.6L),20091,Write-off,"Belfast, BT1",6,67316,petrol
+L066,Petrol Car (2.0L),29726,Repair,"Nottingham, NG1",8,119455,petrol
+L067,Oil-fired Boiler,3502,Replace,"London, SW1",,,
+L068,Office HVAC (gas),36941,Repair,"Plymouth, PL1",,,
+L069,Diesel Van,19586,Repair,"Edinburgh, EH1",8,128918,diesel
+L070,Hybrid Car (1.5L),20435,Repair,"Cardiff, CF10",7,64828,hybrid
+L071,Hybrid Car (1.5L),58502,Repair,"Belfast, BT1",7,66651,hybrid
+L072,Oil-fired Boiler,4046,Write-off,"London, SW1",,,
+L073,Oil-fired Boiler,3814,Write-off,"London, E1",,,
+L074,Diesel Van,94944,Write-off,"Cardiff, CF10",5,125217,diesel
+L075,Gas Boiler (30kW),5231,Repair,"Newcastle, NE1",,,
+L076,Oil-fired Boiler,3374,Replace,"Oxford, OX1",,,
+L077,Oil-fired Boiler,3730,Replace,"Cambridge, CB1",,,
+L078,Electric Vehicle,20885,Replace,"Leeds, LS1",2,89392,electric
+L079,Gas Boiler (24kW),4955,Write-off,"Norwich, NR1",,,
+L080,Petrol Car (2.0L),23378,Rebuild,"Plymouth, PL1",5,79184,petrol
+L081,Gas Boiler (24kW),3866,Write-off,"Exeter, EX1",,,
+L082,Electric Vehicle,24528,Repair,"Cambridge, CB1",5,78959,electric
+L083,Petrol Car (1.6L),19009,Write-off,"Belfast, BT1",6,61107,petrol
+L084,Petrol Car (1.6L),16025,Repair,"Belfast, BT1",4,134658,petrol
+L085,Office HVAC (gas),44077,Rebuild,"Nottingham, NG1",,,
+L086,Commercial Property,383827,Replace,"Nottingham, NG1",,,
+L087,Petrol Car (2.0L),73467,Repair,"Oxford, OX1",12,132983,petrol
+L088,Oil-fired Boiler,4332,Replace,"Glasgow, G2",,,
+L089,Diesel Car (1.5L),14346,Repair,"Norwich, NR1",8,76471,diesel
+L090,Gas Boiler (24kW),2915,Repair,"Cardiff, CF10",,,
+L091,Petrol Car (2.0L),16395,Replace,"Belfast, BT1",11,101738,petrol
+L092,Diesel Car (1.5L),35874,Write-off,"Sheffield, S1",10,20120,diesel
+L093,Petrol Car (1.6L),21227,Write-off,"Cambridge, CB1",7,117232,petrol
+L094,Electric Vehicle,27284,Repair,"Sheffield, S1",3,142986,electric
+L095,Diesel Car (1.5L),32193,Write-off,"Sheffield, S1",11,120989,diesel
+L096,Office HVAC (gas),42421,Rebuild,"Nottingham, NG1",,,
+L097,Gas Boiler (24kW),2752,Replace,"Cambridge, CB1",,,
+L098,Diesel Van,69349,Repair,"Nottingham, NG1",5,134196,diesel
+L099,Diesel Car (1.5L),26407,Repair,"Newcastle, NE1",6,138288,diesel
+L100,Diesel Van,46736,Write-off,"Oxford, OX1",4,25553,diesel
+L101,Petrol Car (1.6L),16888,Replace,"Glasgow, G2",6,48088,petrol
+L102,Gas Boiler (30kW),4735,Repair,"London, E1",,,
+L103,Hybrid Car (1.5L),60296,Write-off,"Liverpool, L1",8,45024,hybrid
+L104,Gas Boiler (24kW),4236,Rebuild,"Birmingham, B1",,,
+L105,Heat Pump,6545,Write-off,"Cambridge, CB1",,,
+L106,Solar Panel Array,17154,Repair,"London, SW1",,,
+L107,Office HVAC (gas),49749,Write-off,"Bristol, BS1",,,
+L108,Oil-fired Boiler,3865,Write-off,"Cambridge, CB1",,,
+L109,Diesel Van,15847,Repair,"London, SW1",7,143503,diesel
+L110,Solar Panel Array,14977,Repair,"Liverpool, L1",,,
+L111,Commercial Property,175478,Write-off,"Birmingham, B1",,,
+L112,Heat Pump,6717,Write-off,"Oxford, OX1",,,
+L113,Petrol Car (2.0L),80781,Write-off,"Edinburgh, EH1",6,88119,petrol
+L114,Office HVAC (gas),44479,Repair,"Glasgow, G2",,,
+L115,Diesel Van,40549,Write-off,"London, SE1",5,108015,diesel
+L116,Hybrid Car (1.5L),47956,Repair,"Cardiff, CF10",5,160697,hybrid
+L117,Electric Vehicle,24909,Replace,"Leeds, LS1",3,139804,electric
+L118,Petrol Car (1.6L),9756,Write-off,"Southampton, SO14",6,121011,petrol
+L119,Oil-fired Boiler,3747,Replace,"Bristol, BS1",,,
+L120,Office HVAC (gas),36931,Write-off,"Sheffield, S1",,,
+L121,Petrol Car (2.0L),21135,Repair,"Edinburgh, EH1",8,97719,petrol
+L122,Commercial Property,147025,Repair,"Oxford, OX1",,,
+L123,Hybrid Car (1.5L),60901,Rebuild,"Southampton, SO14",7,89186,hybrid
+L124,Diesel Van,40198,Repair,"Leeds, LS1",4,155020,diesel
+L125,Office HVAC (gas),35888,Rebuild,"London, EC2",,,
+L126,Heat Pump,5251,Repair,"Norwich, NR1",,,
+L127,Diesel Car (1.5L),32509,Rebuild,"Bristol, BS1",6,81185,diesel
+L128,Petrol Car (1.6L),13910,Repair,"Southampton, SO14",4,29053,petrol
+L129,Gas Boiler (24kW),5482,Repair,"Cambridge, CB1",,,
+L130,Solar Panel Array,17039,Write-off,"Sheffield, S1",,,
+L131,Diesel Car (1.5L),29517,Repair,"Newcastle, NE1",10,127415,diesel
+L132,Electric Vehicle,19687,Repair,"Exeter, EX1",3,70318,electric
+L133,Petrol Car (2.0L),57367,Replace,"London, SW1",7,15701,petrol
+L134,Oil-fired Boiler,2865,Repair,"Belfast, BT1",,,
+L135,Heat Pump,5113,Repair,"Bristol, BS1",,,
+L136,Commercial Property,282580,Write-off,"Edinburgh, EH1",,,
+L137,Hybrid Car (1.5L),25566,Write-off,"Leeds, LS1",4,84633,hybrid
+L138,Diesel Van,100876,Rebuild,"London, SW1",10,164214,diesel
+L139,Electric Vehicle,23170,Replace,"Nottingham, NG1",5,86367,electric
+L140,Hybrid Car (1.5L),16873,Replace,"Southampton, SO14",6,99494,hybrid
+L141,Electric Vehicle,32211,Replace,"London, SE1",2,85650,electric
+L142,Electric Vehicle,25518,Rebuild,"Birmingham, B1",4,62576,electric
+L143,Heat Pump,9064,Replace,"Sheffield, S1",,,
+L144,Electric Vehicle,19778,Replace,"Sheffield, S1",3,101456,electric
+L145,Diesel Car (1.5L),65136,Replace,"Southampton, SO14",10,24619,diesel
+L146,Petrol Car (1.6L),21597,Write-off,"Cardiff, CF10",9,149898,petrol
+L147,Office HVAC (gas),40473,Repair,"London, SE1",,,
+L148,Diesel Car (1.5L),52153,Repair,"Brighton, BN1",6,68361,diesel
+L149,Heat Pump,8676,Replace,"Manchester, M1",,,
+L150,Office HVAC (gas),49581,Write-off,"London, SE1",,,
+L151,Office HVAC (gas),39016,Repair,"Bristol, BS1",,,
+L152,Petrol Car (1.6L),17244,Rebuild,"London, E1",5,145646,petrol
+L153,Diesel Van,74662,Repair,"Bristol, BS1",7,138789,diesel
+L154,Petrol Car (2.0L),88437,Repair,"Oxford, OX1",7,33300,petrol
+L155,Hybrid Car (1.5L),27557,Write-off,"Sheffield, S1",3,89144,hybrid
+L156,Commercial Property,249030,Repair,"Cambridge, CB1",,,
+L157,Diesel Van,94580,Replace,"Oxford, OX1",8,113883,diesel
+L158,Commercial Property,165000,Repair,"Cardiff, CF10",,,
+L159,Electric Vehicle,26041,Rebuild,"Sheffield, S1",5,116208,electric
+L160,Heat Pump,9045,Repair,"Norwich, NR1",,,
+L161,Petrol Car (1.6L),20302,Replace,"Cambridge, CB1",10,41138,petrol
+L162,Petrol Car (2.0L),45438,Replace,"Nottingham, NG1",7,34615,petrol
+L163,Electric Vehicle,24757,Write-off,"Edinburgh, EH1",2,101131,electric
+L164,Diesel Van,105513,Write-off,"Oxford, OX1",10,142912,diesel
+L165,Gas Boiler (30kW),5283,Rebuild,"London, EC2",,,
+L166,Heat Pump,9105,Write-off,"Glasgow, G2",,,
+L167,Heat Pump,5532,Repair,"Belfast, BT1",,,
+L168,Petrol Car (1.6L),12460,Repair,"London, SE1",8,127901,petrol
+L169,Electric Vehicle,31473,Repair,"Brighton, BN1",3,60893,electric
+L170,Gas Boiler (30kW),4842,Replace,"Newcastle, NE1",,,
+L171,Diesel Van,81097,Write-off,"Glasgow, G2",9,17463,diesel
+L172,Commercial Property,268110,Repair,"Nottingham, NG1",,,
+L173,Oil-fired Boiler,4078,Replace,"Liverpool, L1",,,
+L174,Diesel Van,43086,Repair,"Edinburgh, EH1",7,141670,diesel
+L175,Office HVAC (gas),35989,Write-off,"Newcastle, NE1",,,
+L176,Commercial Property,217595,Repair,"London, SE1",,,
+L177,Gas Boiler (24kW),5232,Write-off,"Plymouth, PL1",,,
+L178,Gas Boiler (30kW),5203,Repair,"Bristol, BS1",,,
+L179,Diesel Van,112954,Replace,"Norwich, NR1",9,50855,diesel
+L180,Oil-fired Boiler,4377,Repair,"Norwich, NR1",,,
+L181,Gas Boiler (24kW),5229,Repair,"Liverpool, L1",,,
+L182,Petrol Car (2.0L),77067,Replace,"Sheffield, S1",10,154159,petrol
+L183,Oil-fired Boiler,4628,Rebuild,"Edinburgh, EH1",,,
+L184,Oil-fired Boiler,4408,Replace,"Bristol, BS1",,,
+L185,Petrol Car (2.0L),83252,Repair,"London, SW1",11,161096,petrol
+L186,Hybrid Car (1.5L),20809,Replace,"Newcastle, NE1",5,83724,hybrid
+L187,Gas Boiler (24kW),4525,Replace,"Norwich, NR1",,,
+L188,Office HVAC (gas),36856,Replace,"Exeter, EX1",,,
+L189,Diesel Car (1.5L),71748,Repair,"Norwich, NR1",8,122032,diesel
+L190,Oil-fired Boiler,4792,Repair,"London, EC2",,,
+L191,Gas Boiler (30kW),4483,Repair,"Glasgow, G2",,,
+L192,Office HVAC (gas),39316,Write-off,"Aberdeen, AB10",,,
+L193,Commercial Property,118172,Replace,"Manchester, M1",,,
+L194,Oil-fired Boiler,2865,Repair,"Sheffield, S1",,,
+L195,Petrol Car (2.0L),82858,Replace,"Nottingham, NG1",6,111294,petrol
+L196,Diesel Car (1.5L),28036,Repair,"Norwich, NR1",6,134201,diesel
+L197,Office HVAC (gas),54220,Repair,"Leeds, LS1",,,
+L198,Petrol Car (2.0L),77106,Write-off,"Cardiff, CF10",8,32985,petrol
+L199,Petrol Car (2.0L),79296,Write-off,"Oxford, OX1",8,101129,petrol
+L200,Petrol Car (2.0L),93952,Repair,"Exeter, EX1",9,60743,petrol

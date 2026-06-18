@@ -1,0 +1,11 @@
+claim_id,asset_type,repair_cost,settlement_type,location,vehicle_age_years,mileage,fuel_type
+C001,Petrol Car (2.0L),12500,Write-off,"London, SE1",8,92000,petrol
+C002,Electric Vehicle,18200,Write-off,Manchester,3,41000,electric
+C003,Gas Boiler (24kW),3400,Repair,Bristol,,,
+C004,Heat Pump,5100,Replace,Edinburgh,,,
+C005,Commercial Property,220000,Rebuild,Leeds,,,
+C006,Diesel Van,9800,Repair,Birmingham,6,145000,diesel
+C007,Solar Panel Array,14000,Replace,Exeter,,,
+C008,Oil-fired Boiler,2900,Repair,Cardiff,,,
+C009,Hybrid Car (1.5L),15600,Write-off,Glasgow,4,62000,hybrid
+C010,Office HVAC (gas),38000,Repair,"London, EC2",,,
