@@ -26,10 +26,10 @@ function intensityColor(index) {
 }
 
 function markerRadius(claimCount) {
-  return Math.min(26, 8 + Math.sqrt(claimCount) * 3);
+  return Math.min(28, 10 + Math.sqrt(claimCount) * 3.2);
 }
 
-export default function UkMap({ regions }) {
+export default function UkMap({ regions, selectedArea, onSelect }) {
   const mappable = (regions || []).filter((r) => r.latitude != null && r.longitude != null);
   if (!mappable.length) return null;
 
@@ -41,37 +41,81 @@ export default function UkMap({ regions }) {
             <stop offset="0%" stopColor="#0f172a" />
             <stop offset="100%" stopColor="#111827" />
           </linearGradient>
+          <filter id="markerGlow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="3" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
         </defs>
         <rect width="460" height="560" fill="url(#ukSea)" rx="16" />
         <path d={UK_OUTLINE} fill="#1f2937" stroke="#334155" strokeWidth="2" />
         <path d={NI_OUTLINE} fill="#1f2937" stroke="#334155" strokeWidth="1.5" />
+
         {mappable.map((region) => {
           const { x, y } = project(region.latitude, region.longitude);
           const radius = markerRadius(region.claim_count);
+          const selected = selectedArea === region.postcode_area;
+          const dimmed = selectedArea && !selected;
+          const color = intensityColor(region.carbon_intensity_index);
+
           return (
-            <g key={region.postcode_area} className="uk-map__marker">
+            <g
+              key={region.postcode_area}
+              className={`uk-map__marker ${selected ? "uk-map__marker--selected" : ""} ${dimmed ? "uk-map__marker--dimmed" : ""}`}
+              onClick={() => onSelect?.(region.postcode_area)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  onSelect?.(region.postcode_area);
+                }
+              }}
+              role="button"
+              tabIndex={0}
+              aria-label={`${region.region_label}, ${region.claim_count} claims, intensity ${region.carbon_intensity_index}`}
+              aria-pressed={selected}
+            >
+              {selected && (
+                <circle
+                  cx={x}
+                  cy={y}
+                  r={radius + 10}
+                  fill="none"
+                  stroke="#fbbf24"
+                  strokeWidth="2"
+                  strokeDasharray="4 3"
+                  opacity="0.9"
+                />
+              )}
               <circle
                 cx={x}
                 cy={y}
                 r={radius}
-                fill={intensityColor(region.carbon_intensity_index)}
-                fillOpacity="0.82"
-                stroke="#f8fafc"
-                strokeWidth="1.5"
+                fill={color}
+                fillOpacity={dimmed ? 0.35 : selected ? 1 : 0.88}
+                stroke={selected ? "#fbbf24" : "#f8fafc"}
+                strokeWidth={selected ? 3 : 1.5}
+                filter={selected ? "url(#markerGlow)" : undefined}
               />
               <text x={x} y={y + 4} textAnchor="middle" className="uk-map__label">
                 {region.claim_count}
               </text>
+              {selected && (
+                <text x={x} y={y + radius + 18} textAnchor="middle" className="uk-map__area-label">
+                  {region.postcode_area}
+                </text>
+              )}
               <title>
-                {region.region_label}: intensity {region.carbon_intensity_index} · {region.high_carbon_count}/
-                {region.claim_count} high-carbon
+                {region.region_label}: intensity {region.carbon_intensity_index.toFixed(0)} ·{" "}
+                {region.high_carbon_count}/{region.claim_count} high-carbon · avg score {region.avg_green_score}
               </title>
             </g>
           );
         })}
       </svg>
       <div className="uk-map__caption">
-        Bubble size = claim volume · colour = carbon intensity
+        Click to filter claims list · click again to clear · size = volume · colour = intensity
       </div>
     </div>
   );

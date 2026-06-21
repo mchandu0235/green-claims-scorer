@@ -7,13 +7,15 @@ from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, RedirectResponse
 
-from app.enrichment.service import external_sources_status
-from app.models import ClaimInput, ScoreResponse, ScoredClaim
+from app.claim_validation import merge_validation, validate_claims_before, validate_scores_after
+from app.import_service import fetch_claims_from_url
+from app.models import ClaimInput, ImportFromApiRequest, ScoreResponse, ScoredClaim
 from app.report_html import render_report_html
 from app.scoring_service import score_claims
 
 SAMPLE_DATA = Path(__file__).resolve().parents[1] / "data" / "sample_claims.csv"
-LARGE_DATA = Path(__file__).resolve().parents[1] / "data" / "claims_large.csv"
+RANDOM_DATA = Path(__file__).resolve().parents[1] / "data" / "random_claims.csv"
+UPLOAD_SAMPLE_DATA = Path(__file__).resolve().parents[1] / "data" / "upload_sample_claims.csv"
 
 app = FastAPI(
     title="Green Claims Scorer API",
@@ -57,18 +59,19 @@ def _parse_claim_row(row: dict[str, str]) -> ClaimInput:
     )
 
 
+def _load_csv_claims(path: Path) -> list[ClaimInput]:
+    if not path.exists():
+        raise HTTPException(status_code=404, detail=f"Dataset not found: {path.name}")
+    with path.open(newline="", encoding="utf-8") as handle:
+        return [_parse_claim_row(row) for row in csv.DictReader(handle)]
+
+
 async def _load_sample_claims() -> list[ClaimInput]:
-    if not SAMPLE_DATA.exists():
-        raise HTTPException(status_code=404, detail="Sample dataset not found")
-    with SAMPLE_DATA.open(newline="", encoding="utf-8") as handle:
-        return [_parse_claim_row(row) for row in csv.DictReader(handle)]
+    return _load_csv_claims(SAMPLE_DATA)
 
 
-async def _load_large_claims() -> list[ClaimInput]:
-    if not LARGE_DATA.exists():
-        raise HTTPException(status_code=404, detail="Large dataset not found — run backend/scripts/generate_claims.py")
-    with LARGE_DATA.open(newline="", encoding="utf-8") as handle:
-        return [_parse_claim_row(row) for row in csv.DictReader(handle)]
+async def _load_random_claims() -> list[ClaimInput]:
+    return _load_csv_claims(RANDOM_DATA)
 
 
 def _parse_uploaded_claims(filename: str, text: str) -> list[ClaimInput]:
@@ -80,26 +83,43 @@ def _parse_uploaded_claims(filename: str, text: str) -> list[ClaimInput]:
     return [_parse_claim_row(row) for row in csv.DictReader(io.StringIO(text))]
 
 
+async def _score_with_validation(claims: list[ClaimInput]) -> ScoreResponse:
+    before = validate_claims_before(claims)
+    if not before.passed:
+        raise HTTPException(
+            status_code=422,
+            detail={
+                "message": "Claim validation failed before scoring",
+                "validation": before.model_dump(),
+            },
+        )
+
+    result = await score_claims(claims)
+    after = validate_scores_after(result)
+    result.validation = merge_validation(before, after)
+    return result
+
+
 @app.get("/")
 async def root() -> RedirectResponse:
     return RedirectResponse(url="/report")
 
 
 @app.get("/health")
-async def health() -> dict[str, Union[str, bool, dict[str, bool]]]:
+async def health() -> dict[str, Union[str, bool]]:
     from app.ollama_service import check_ollama_available
 
     return {
         "status": "ok",
         "ollama_available": await check_ollama_available(),
-        "external_sources_available": external_sources_status(),
+        "random_dataset_available": RANDOM_DATA.exists(),
     }
 
 
 @app.get("/report", response_class=HTMLResponse)
-async def html_report(use_ollama: bool = True, use_external_data: bool = False) -> HTMLResponse:
+async def html_report() -> HTMLResponse:
     claims = await _load_sample_claims()
-    result = await score_claims(claims, use_ollama=use_ollama, use_external_data=use_external_data)
+    result = await _score_with_validation(claims)
     return HTMLResponse(content=render_report_html(result))
 
 
@@ -109,81 +129,76 @@ async def get_sample_claims() -> list[ClaimInput]:
 
 
 @app.post("/api/score/sample", response_model=ScoreResponse)
-async def score_sample(use_ollama: bool = True, use_external_data: bool = False) -> ScoreResponse:
-    return await score_claims(
-        await _load_sample_claims(),
-        use_ollama=use_ollama,
-        use_external_data=use_external_data,
-    )
+async def score_sample() -> ScoreResponse:
+    return await _score_with_validation(await _load_sample_claims())
 
 
-@app.post("/api/score/large", response_model=ScoreResponse)
-async def score_large(use_ollama: bool = False, use_external_data: bool = False) -> ScoreResponse:
-    return await score_claims(
-        await _load_large_claims(),
-        use_ollama=use_ollama,
-        use_external_data=use_external_data,
-    )
+@app.post("/api/score/random", response_model=ScoreResponse)
+async def score_random() -> ScoreResponse:
+    return await _score_with_validation(await _load_random_claims())
 
 
 @app.post("/api/score", response_model=ScoreResponse)
-async def score_payload(
-    claims: list[ClaimInput],
-    use_ollama: bool = True,
-    use_external_data: bool = False,
-) -> ScoreResponse:
+async def score_payload(claims: list[ClaimInput]) -> ScoreResponse:
     if not claims:
         raise HTTPException(status_code=400, detail="At least one claim is required")
-    return await score_claims(claims, use_ollama=use_ollama, use_external_data=use_external_data)
+    return await _score_with_validation(claims)
 
 
 @app.post("/api/score/upload", response_model=ScoreResponse)
-async def score_upload(
-    file: UploadFile = File(...),
-    use_ollama: bool = True,
-    use_external_data: bool = False,
-) -> ScoreResponse:
+async def score_upload(file: UploadFile = File(...)) -> ScoreResponse:
     text = (await file.read()).decode("utf-8")
-    claims = _parse_uploaded_claims(file.filename or "upload.csv", text)
+    try:
+        claims = _parse_uploaded_claims(file.filename or "upload.csv", text)
+    except (ValueError, TypeError, KeyError) as exc:
+        raise HTTPException(status_code=400, detail=f"Invalid file format: {exc}") from exc
     if not claims:
         raise HTTPException(status_code=400, detail="No claims found in uploaded file")
-    return await score_claims(claims, use_ollama=use_ollama, use_external_data=use_external_data)
+    return await _score_with_validation(claims)
+
+
+@app.post("/api/score/import", response_model=ScoreResponse)
+async def score_import_from_api(body: ImportFromApiRequest) -> ScoreResponse:
+    try:
+        claims = await fetch_claims_from_url(body.url, body.api_token)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    if not claims:
+        raise HTTPException(status_code=400, detail="No claims found at URL")
+    return await _score_with_validation(claims)
+
+
+@app.get("/api/demo/claims", response_model=list[ClaimInput], tags=["Demo"])
+async def demo_claims_feed() -> list[ClaimInput]:
+    """Demo external feed — use this URL in Import from API to test without a third-party system."""
+    if UPLOAD_SAMPLE_DATA.exists():
+        return _load_csv_claims(UPLOAD_SAMPLE_DATA)
+    return await _load_sample_claims()
 
 
 @app.post("/api/v1/claims/score", response_model=ScoredClaim, tags=["Integration"])
-async def score_single_claim(
-    claim: ClaimInput,
-    use_ollama: bool = True,
-    use_external_data: bool = False,
-) -> ScoredClaim:
-    result = await score_claims([claim], use_ollama=use_ollama, use_external_data=use_external_data)
+async def score_single_claim(claim: ClaimInput) -> ScoredClaim:
+    result = await _score_with_validation([claim])
     return result.claims[0]
 
 
 @app.post("/api/v1/claims/score/batch", response_model=ScoreResponse, tags=["Integration"])
-async def score_batch_claims(
-    claims: list[ClaimInput],
-    use_ollama: bool = True,
-    use_external_data: bool = False,
-) -> ScoreResponse:
+async def score_batch_claims(claims: list[ClaimInput]) -> ScoreResponse:
     if not claims:
         raise HTTPException(status_code=400, detail="At least one claim is required")
-    return await score_claims(claims, use_ollama=use_ollama, use_external_data=use_external_data)
+    return await _score_with_validation(claims)
+
+
+@app.post("/api/v1/claims/import/score", response_model=ScoreResponse, tags=["Integration"])
+async def score_import_from_api_v1(body: ImportFromApiRequest) -> ScoreResponse:
+    return await score_import_from_api(body)
 
 
 @app.get("/api/v1/claims/sample/score", response_model=ScoreResponse, tags=["Integration"])
-async def score_sample_v1(use_ollama: bool = True, use_external_data: bool = False) -> ScoreResponse:
-    return await score_claims(
-        await _load_sample_claims(),
-        use_ollama=use_ollama,
-        use_external_data=use_external_data,
-    )
+async def score_sample_v1() -> ScoreResponse:
+    return await _score_with_validation(await _load_sample_claims())
 
 
 @app.get("/api/v1/geo/heatmap", response_model=ScoreResponse, tags=["Integration"])
-async def heatmap_from_sample(use_ollama: bool = False, use_external_data: bool = False) -> ScoreResponse:
-    return await score_claims(
-        await _load_sample_claims(),
-        use_ollama=use_ollama,
-        use_external_data=use_external_data,
-    )
+async def heatmap_from_sample() -> ScoreResponse:
+    return await _score_with_validation(await _load_sample_claims())

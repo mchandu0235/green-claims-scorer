@@ -1,65 +1,19 @@
-import asyncio
-from typing import Any
-
 from app.alternatives import suggest_alternatives
 from app.co2_estimates import build_settlement_co2_options
-from app.enrichment.service import enrich_claim, external_sources_status
 from app.geo import build_heatmap, extract_postcode_area
-from app.models import ClaimInput, PortfolioSummary, ScoreResponse, ScoredClaim, ScoreFactor
+from app.models import ClaimInput, PortfolioSummary, ScoreResponse, ScoredClaim
 from app.motor import is_motor_claim
-from app.ollama_service import check_ollama_available, classify_asset
+from app.ollama_service import check_ollama_available, classify_asset, score_with_ollama
 from app.scoring import build_score_factors, compute_green_score, compute_sustainability_leverage
 
 TARGETED_CATEGORY = "Motor & heating claims (petrol/diesel vehicles, gas/oil boilers, gas HVAC)"
 
 
-def _append_external_factor(score_factors: list[ScoreFactor], enrichment) -> list[ScoreFactor]:
-    if not enrichment:
-        return score_factors
-
-    factors = list(score_factors)
-    if enrichment.grid_carbon_gco2_kwh is not None:
-        factors.append(
-            ScoreFactor(
-                factor="Regional grid carbon",
-                impact=(
-                    f"{enrichment.grid_region}: {enrichment.grid_carbon_gco2_kwh:.0f} gCO₂/kWh "
-                    f"({enrichment.grid_carbon_index or 'n/a'}) from Carbon Intensity API"
-                ),
-            )
-        )
-    elif enrichment.gov_ghg_factor_kg_co2e is not None:
-        factors.append(
-            ScoreFactor(
-                factor="Gov GHG benchmark",
-                impact=(
-                    f"{enrichment.gov_ghg_asset_class}: {enrichment.gov_ghg_factor_kg_co2e:,.0f} kg CO₂e/yr "
-                    f"({enrichment.gov_ghg_source})"
-                ),
-            )
-        )
-    return factors[:3]
-
-
-async def score_claims(
-    claims: list[ClaimInput],
-    *,
-    use_ollama: bool,
-    use_external_data: bool = False,
-) -> ScoreResponse:
-    ollama_available = await check_ollama_available() if use_ollama else False
-    enrichment_cache: dict[str, Any] = {}
-
-    if use_external_data:
-        enrichments = await asyncio.gather(
-            *[enrich_claim(claim, enabled=True, cache=enrichment_cache) for claim in claims]
-        )
-    else:
-        enrichments = [None] * len(claims)
-
+async def score_claims(claims: list[ClaimInput]) -> ScoreResponse:
+    ollama_available = await check_ollama_available()
     scored: list[ScoredClaim] = []
 
-    for claim, enrichment in zip(claims, enrichments):
+    for claim in claims:
         category, source = await classify_asset(
             claim.asset_type,
             claim.settlement_type,
@@ -67,7 +21,7 @@ async def score_claims(
         )
         alternatives = suggest_alternatives(claim.asset_type, category)
         greener_savings = alternatives[0].estimated_co2_savings_kg or 0 if alternatives else 0
-        green_score = compute_green_score(
+        rule_score = compute_green_score(
             category,
             claim.settlement_type,
             claim.repair_cost,
@@ -76,6 +30,21 @@ async def score_claims(
             claim.vehicle_age_years,
             claim.mileage,
         )
+        score_source = "rules"
+        green_score = rule_score
+        if ollama_available:
+            ai_score = await score_with_ollama(
+                claim.asset_type,
+                claim.settlement_type,
+                claim.repair_cost,
+                category,
+                claim.fuel_type,
+                claim.vehicle_age_years,
+                claim.mileage,
+            )
+            if ai_score is not None:
+                green_score = ai_score
+                score_source = "ollama"
         settlement_options = build_settlement_co2_options(claim, category, greener_savings)
         is_high_carbon = category.value == "HIGH"
         score_factors = build_score_factors(
@@ -88,8 +57,6 @@ async def score_claims(
             claim.mileage,
             green_score,
         )
-        if use_external_data:
-            score_factors = _append_external_factor(score_factors, enrichment)
 
         scored.append(
             ScoredClaim(
@@ -113,7 +80,8 @@ async def score_claims(
                 settlement_co2_options=settlement_options,
                 score_factors=score_factors,
                 classification_source=source,
-                external_enrichment=enrichment,
+                score_source=score_source,
+                external_enrichment=None,
             )
         )
 
@@ -151,6 +119,6 @@ async def score_claims(
         summary=summary,
         heatmap=build_heatmap(scored),
         ollama_available=ollama_available,
-        external_data_enabled=use_external_data,
-        external_sources_available=external_sources_status(),
+        external_data_enabled=False,
+        external_sources_available={},
     )

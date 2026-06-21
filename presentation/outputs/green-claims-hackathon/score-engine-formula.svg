@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 520" role="img" aria-label="Score Engine formula and C001 worked example">
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#059669" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="520" fill="#ffffff"/>
+  <rect x="40" y="20" width="1200" height="4" rx="2" fill="#10b981"/>
+
+  <text x="640" y="58" text-anchor="middle" fill="#0f172a" font-family="Inter,Segoe UI,sans-serif" font-size="26" font-weight="700">Score Engine - Rule Formula</text>
+  <text x="640" y="82" text-anchor="middle" fill="#64748b" font-family="Inter,Segoe UI,sans-serif" font-size="14">Deterministic planet score (scoring.py + motor.py)</text>
+
+  <!-- Formula -->
+  <g filter="url(#shadow)">
+    <rect x="60" y="100" width="1160" height="88" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="640" y="138" text-anchor="middle" fill="#065f46" font-family="Inter,Consolas,monospace" font-size="16" font-weight="700">green_score = clamp(0, 100, BASE + settlement + value + motor)</text>
+    <text x="640" y="168" text-anchor="middle" fill="#64748b" font-family="Inter,sans-serif" font-size="12">100 = best for planet  |  lower score = higher carbon concern</text>
+  </g>
+
+  <!-- Tables row -->
+  <!-- Category base -->
+  <g filter="url(#shadow)">
+    <rect x="60" y="210" width="280" height="130" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="60" y="210" width="280" height="32" rx="10" fill="#047857"/>
+    <rect x="60" y="230" width="280" height="12" fill="#047857"/>
+    <text x="200" y="232" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="11" font-weight="700">CATEGORY BASE</text>
+    <text x="100" y="268" fill="#334155" font-family="Inter,sans-serif" font-size="13">HIGH</text>
+    <text x="220" y="268" fill="#0f172a" font-family="Inter,sans-serif" font-size="13" font-weight="600">22</text>
+    <text x="100" y="294" fill="#334155" font-family="Inter,sans-serif" font-size="13">MEDIUM</text>
+    <text x="220" y="294" fill="#0f172a" font-family="Inter,sans-serif" font-size="13" font-weight="600">42</text>
+    <text x="100" y="320" fill="#334155" font-family="Inter,sans-serif" font-size="13">LOW</text>
+    <text x="220" y="320" fill="#0f172a" font-family="Inter,sans-serif" font-size="13" font-weight="600">85</text>
+  </g>
+
+  <!-- Settlement -->
+  <g filter="url(#shadow)">
+    <rect x="360" y="210" width="280" height="130" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="360" y="210" width="280" height="32" rx="10" fill="#047857"/>
+    <rect x="360" y="230" width="280" height="12" fill="#047857"/>
+    <text x="500" y="232" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="11" font-weight="700">SETTLEMENT</text>
+    <text x="400" y="268" fill="#334155" font-family="Inter,sans-serif" font-size="13">Repair</text>
+    <text x="560" y="268" fill="#dc2626" font-family="Inter,sans-serif" font-size="13" font-weight="600">-8</text>
+    <text x="400" y="294" fill="#334155" font-family="Inter,sans-serif" font-size="13">Replace</text>
+    <text x="560" y="294" fill="#dc2626" font-family="Inter,sans-serif" font-size="13" font-weight="600">-2</text>
+    <text x="400" y="320" fill="#334155" font-family="Inter,sans-serif" font-size="13">Write-off</text>
+    <text x="560" y="320" fill="#059669" font-family="Inter,sans-serif" font-size="13" font-weight="600">+6</text>
+  </g>
+
+  <!-- Value -->
+  <g filter="url(#shadow)">
+    <rect x="660" y="210" width="280" height="130" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="660" y="210" width="280" height="32" rx="10" fill="#047857"/>
+    <rect x="660" y="230" width="280" height="12" fill="#047857"/>
+    <text x="800" y="232" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="11" font-weight="700">CLAIM VALUE</text>
+    <text x="700" y="268" fill="#334155" font-family="Inter,sans-serif" font-size="13">100k+</text>
+    <text x="860" y="268" fill="#dc2626" font-family="Inter,sans-serif" font-size="13" font-weight="600">-5</text>
+    <text x="700" y="294" fill="#334155" font-family="Inter,sans-serif" font-size="13">15k+</text>
+    <text x="860" y="294" fill="#dc2626" font-family="Inter,sans-serif" font-size="13" font-weight="600">-3</text>
+    <text x="700" y="320" fill="#334155" font-family="Inter,sans-serif" font-size="13">Under 5k</text>
+    <text x="860" y="320" fill="#059669" font-family="Inter,sans-serif" font-size="13" font-weight="600">+2</text>
+  </g>
+
+  <!-- Motor -->
+  <g filter="url(#shadow)">
+    <rect x="960" y="210" width="260" height="130" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="960" y="210" width="260" height="32" rx="10" fill="#047857"/>
+    <rect x="960" y="230" width="260" height="12" fill="#047857"/>
+    <text x="1090" y="232" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="11" font-weight="700">MOTOR (if applicable)</text>
+    <text x="990" y="268" fill="#334155" font-family="Inter,sans-serif" font-size="12">Petrol/diesel</text>
+    <text x="1160" y="268" fill="#dc2626" font-family="Inter,sans-serif" font-size="12" font-weight="600">-4</text>
+    <text x="990" y="294" fill="#334155" font-family="Inter,sans-serif" font-size="12">Age 8+ yrs</text>
+    <text x="1160" y="294" fill="#dc2626" font-family="Inter,sans-serif" font-size="12" font-weight="600">-3</text>
+    <text x="990" y="320" fill="#334155" font-family="Inter,sans-serif" font-size="12">Mileage 70k+</text>
+    <text x="1160" y="320" fill="#dc2626" font-family="Inter,sans-serif" font-size="12" font-weight="600">-3</text>
+  </g>
+
+  <!-- C001 example -->
+  <g filter="url(#shadow)">
+    <rect x="60" y="360" width="1160" height="132" rx="12" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+    <rect x="60" y="360" width="1160" height="36" rx="12" fill="#059669"/>
+    <rect x="60" y="384" width="1160" height="12" fill="#059669"/>
+    <text x="640" y="384" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="12" font-weight="700">WORKED EXAMPLE - C001 (Petrol car, Write-off, 12.5k, 8 yrs, 92k miles)</text>
+
+    <text x="120" y="420" fill="#64748b" font-family="Inter,sans-serif" font-size="13">22 (HIGH)</text>
+    <text x="230" y="420" fill="#64748b" font-family="Inter,sans-serif" font-size="13">+6 write-off</text>
+    <text x="380" y="420" fill="#64748b" font-family="Inter,sans-serif" font-size="13">+0 value</text>
+    <text x="500" y="420" fill="#64748b" font-family="Inter,sans-serif" font-size="13">-4 petrol</text>
+    <text x="630" y="420" fill="#64748b" font-family="Inter,sans-serif" font-size="13">-3 age</text>
+    <text x="750" y="420" fill="#64748b" font-family="Inter,sans-serif" font-size="13">-3 mileage</text>
+    <text x="900" y="420" fill="#0f172a" font-family="Inter,sans-serif" font-size="14" font-weight="700">= 18 / 100</text>
+    <text x="1050" y="420" fill="#dc2626" font-family="Inter,sans-serif" font-size="13" font-weight="600">Flagged for triage</text>
+
+    <text x="640" y="468" text-anchor="middle" fill="#64748b" font-family="Inter,sans-serif" font-size="11">Separate metric: sustainability_leverage ranks triage priority (carbon x settlement x claim value)</text>
+  </g>
+</svg>

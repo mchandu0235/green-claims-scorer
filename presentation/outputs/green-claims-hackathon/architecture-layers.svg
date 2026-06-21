@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Green Claims Scorer three-layer architecture">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L9,3 L0,6 Z" fill="#10b981"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="720" fill="#ffffff"/>
+
+  <!-- Presentation layer -->
+  <rect x="60" y="80" width="340" height="520" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="60" y="80" width="340" height="72" rx="16" fill="#2563eb"/>
+  <rect x="60" y="136" width="340" height="16" fill="#2563eb"/>
+  <text x="230" y="118" text-anchor="middle" fill="#ffffff" font-family="Inter,Segoe UI,sans-serif" font-size="22" font-weight="700">Presentation layer</text>
+  <text x="230" y="142" text-anchor="middle" fill="#dbeafe" font-family="Inter,Segoe UI,sans-serif" font-size="13" font-weight="600">Command Center dashboard</text>
+
+  <text x="92" y="200" fill="#334155" font-family="Inter,Segoe UI,sans-serif" font-size="18">Dashboard UI</text>
+  <text x="92" y="248" fill="#334155" font-family="Inter,Segoe UI,sans-serif" font-size="18">Stat cards and UK map</text>
+  <text x="92" y="296" fill="#334155" font-family="Inter,Segoe UI,sans-serif" font-size="18">Claim cards and handler workflow</text>
+  <text x="92" y="344" fill="#334155" font-family="Inter,Segoe UI,sans-serif" font-size="18">CSV / JSON / API import</text>
+  <text x="92" y="392" fill="#334155" font-family="Inter,Segoe UI,sans-serif" font-size="18">Theme toggle (Command / Forest)</text>
+
+  <!-- Arrow 1 -->
+  <line x1="400" y1="340" x2="470" y2="340" stroke="#10b981" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <!-- Application layer -->
+  <rect x="470" y="80" width="340" height="520" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="470" y="80" width="340" height="72" rx="16" fill="#059669"/>
+  <rect x="470" y="136" width="340" height="16" fill="#059669"/>
+  <text x="640" y="118" text-anchor="middle" fill="#ffffff" font-family="Inter,Segoe UI,sans-serif" font-size="22" font-weight="700">Application layer</text>
+  <text x="640" y="142" text-anchor="middle" fill="#d1fae5" font-family="Inter,Segoe UI,sans-serif" font-size="13" font-weight="600">FastAPI</text>
+
+  <text x="502" y="200" fill="#334155" font-family="Inter,Segoe UI,sans-serif" font-size="18">REST API endpoints</text>
+  <text x="502" y="248" fill="#334155" font-family="Inter,Segoe UI,sans-serif" font-size="18">Scoring orchestration</text>
+  <text x="502" y="296" fill="#334155" font-family="Inter,Segoe UI,sans-serif" font-size="18">CO2 modelling engine</text>
+  <text x="502" y="344" fill="#334155" font-family="Inter,Segoe UI,sans-serif" font-size="18">Geo heatmap builder</text>
+  <text x="502" y="392" fill="#334155" font-family="Inter,Segoe UI,sans-serif" font-size="18">HTML report generator</text>
+
+  <!-- Arrow 2 -->
+  <line x1="810" y1="340" x2="880" y2="340" stroke="#10b981" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <!-- Intelligence layer -->
+  <rect x="880" y="80" width="340" height="520" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="880" y="80" width="340" height="72" rx="16" fill="#ea580c"/>
+  <rect x="880" y="136" width="340" height="16" fill="#ea580c"/>
+  <text x="1050" y="118" text-anchor="middle" fill="#ffffff" font-family="Inter,Segoe UI,sans-serif" font-size="22" font-weight="700">Intelligence layer</text>
+  <text x="1050" y="142" text-anchor="middle" fill="#ffedd5" font-family="Inter,Segoe UI,sans-serif" font-size="13" font-weight="600">Ollama + Rules</text>
+
+  <text x="912" y="200" fill="#334155" font-family="Inter,Segoe UI,sans-serif" font-size="18">Llama 3.2 classification</text>
+  <text x="912" y="248" fill="#334155" font-family="Inter,Segoe UI,sans-serif" font-size="18">Scoring rules engine</text>
+  <text x="912" y="296" fill="#334155" font-family="Inter,Segoe UI,sans-serif" font-size="18">Explainability factors</text>
+  <text x="912" y="344" fill="#334155" font-family="Inter,Segoe UI,sans-serif" font-size="18">Alternative suggestions</text>
+  <text x="912" y="392" fill="#334155" font-family="Inter,Segoe UI,sans-serif" font-size="18">Motor / heating logic</text>
+
+  <text x="640" y="660" text-anchor="middle" fill="#64748b" font-family="Inter,Segoe UI,sans-serif" font-size="14">Three-layer architecture - Green Claims Scorer MVP</text>
+</svg>

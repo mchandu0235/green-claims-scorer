@@ -1,6 +1,6 @@
-export default function ScoreGauge({ score, size = "md" }) {
-  const radius = size === "lg" ? 36 : 28;
-  const stroke = 6;
+export default function ScoreGauge({ score, size = "md", label = null }) {
+  const radius = size === "lg" ? 36 : size === "sm" ? 22 : 28;
+  const stroke = size === "sm" ? 4 : 6;
   const normalizedRadius = radius - stroke / 2;
   const circumference = normalizedRadius * 2 * Math.PI;
   const offset = circumference - (score / 100) * circumference;
@@ -11,25 +11,28 @@ export default function ScoreGauge({ score, size = "md" }) {
 
   return (
     <div className={`score-gauge score-gauge--${size} score-gauge--${tone}`}>
-      <svg height={radius * 2} width={radius * 2}>
-        <circle
-          className="score-gauge__track"
-          strokeWidth={stroke}
-          r={normalizedRadius}
-          cx={radius}
-          cy={radius}
-        />
-        <circle
-          className="score-gauge__fill"
-          strokeWidth={stroke}
-          strokeDasharray={`${circumference} ${circumference}`}
-          strokeDashoffset={offset}
-          r={normalizedRadius}
-          cx={radius}
-          cy={radius}
-        />
-      </svg>
-      <span className="score-gauge__value">{score}</span>
+      {label && <span className="score-gauge__label">{label}</span>}
+      <div className="score-gauge__ring">
+        <svg height={radius * 2} width={radius * 2}>
+          <circle
+            className="score-gauge__track"
+            strokeWidth={stroke}
+            r={normalizedRadius}
+            cx={radius}
+            cy={radius}
+          />
+          <circle
+            className="score-gauge__fill"
+            strokeWidth={stroke}
+            strokeDasharray={`${circumference} ${circumference}`}
+            strokeDashoffset={offset}
+            r={normalizedRadius}
+            cx={radius}
+            cy={radius}
+          />
+        </svg>
+        <span className="score-gauge__value">{score}</span>
+      </div>
     </div>
   );
 }

@@ -1,0 +1,13 @@
+claim_id,asset_type,repair_cost,settlement_type,location,vehicle_age_years,mileage,fuel_type
+U001,Petrol Car (1.6L),9800,Write-off,"London, SW1",11,118000,petrol
+U002,Diesel Car (1.5L),11200,Repair,"Manchester, M1",7,89000,diesel
+U003,Gas Boiler (30kW),4100,Replace,"Leeds, LS1",,,
+U004,Electric Vehicle,21500,Write-off,"Bristol, BS1",2,28000,electric
+U005,Diesel Van,16800,Write-off,"Birmingham, B1",5,132000,diesel
+U006,Oil-fired Boiler,3200,Repair,"Norwich, NR1",,,
+U007,Hybrid Car (1.5L),14200,Replace,"Edinburgh, EH1",4,55000,hybrid
+U008,Office HVAC (gas),42000,Repair,"London, E1",,,
+U009,Heat Pump,6800,Replace,"Cardiff, CF10",,,
+U010,Petrol Car (2.0L),13400,Write-off,"Glasgow, G2",9,101000,petrol
+U011,Commercial Property,185000,Rebuild,"Newcastle, NE1",,,
+U012,Solar Panel Array,16500,Replace,"Brighton, BN1",,,

@@ -21,6 +21,14 @@ SETTLEMENT_ADJUSTMENTS = {
 VALUE_LEVERAGE_THRESHOLD = 15000
 
 
+def _fmt_delta(value: int) -> str:
+    if value > 0:
+        return f"+{value} pts"
+    if value < 0:
+        return f"−{abs(value)} pts"
+    return "0 pts"
+
+
 def settlement_adjustment(settlement_type: str) -> int:
     return SETTLEMENT_ADJUSTMENTS.get(settlement_type.lower().strip(), 0)
 
@@ -80,17 +88,29 @@ def build_score_factors(
     mileage: Optional[int],
     green_score: int,
 ) -> list[ScoreFactor]:
+    settle_adj = settlement_adjustment(settlement_type)
+    value_adj = value_adjustment(repair_cost)
+    motor_adj, motor_factors = motor_score_adjustment(
+        asset_type, fuel_type, vehicle_age_years, mileage
+    )
+
+    settle_detail = (
+        "write-off opens the largest greener substitution opportunity"
+        if settlement_type.lower() in {"write-off", "write off"}
+        else "repair keeps existing emissions profile; replace/write-off weighted higher"
+    )
+
     factors: list[ScoreFactor] = [
         ScoreFactor(
             factor="Asset carbon intensity",
-            impact=f"{carbon_category.value} base score ({CATEGORY_BASE[carbon_category]}) from asset type profile",
+            impact=(
+                f"Base {CATEGORY_BASE[carbon_category]}/100 for {carbon_category.value} carbon asset "
+                f"({asset_type}) — lower scores mean worse sustainability"
+            ),
         ),
         ScoreFactor(
             factor="Settlement pathway",
-            impact=(
-                f"{settlement_type}: "
-                f"{'highest substitution opportunity' if settlement_type.lower() in {'write-off', 'write off'} else 'Repair < Replace < Write-off weighting applied'}"
-            ),
+            impact=f"{_fmt_delta(settle_adj)}: {settlement_type} — {settle_detail}",
         ),
     ]
 
@@ -98,32 +118,47 @@ def build_score_factors(
         factors.append(
             ScoreFactor(
                 factor="Claim value leverage",
-                impact=f"£{repair_cost:,.0f} increases sustainability intervention priority",
+                impact=(
+                    f"{_fmt_delta(value_adj)}: £{repair_cost:,.0f} claim value increases "
+                    "sustainability intervention priority"
+                ),
             )
         )
+    elif motor_factors:
+        label, detail = motor_factors[0]
+        factors.append(ScoreFactor(factor=label, impact=detail))
     else:
-        motor_adj, motor_factors = motor_score_adjustment(
-            asset_type, fuel_type, vehicle_age_years, mileage
-        )
-        if motor_factors:
-            label, detail = motor_factors[0]
-            factors.append(ScoreFactor(factor=label, impact=detail))
-        else:
-            factors.append(
-                ScoreFactor(
-                    factor="Final green score",
-                    impact=f"Composite score {green_score}/100 after settlement and value adjustments",
-                )
+        factors.append(
+            ScoreFactor(
+                factor="Portfolio score",
+                impact=f"Final green score {green_score}/100 after settlement and value adjustments",
             )
+        )
 
     if len(factors) < 3:
-        motor_adj, motor_factors = motor_score_adjustment(
-            asset_type, fuel_type, vehicle_age_years, mileage
+        if repair_cost >= VALUE_LEVERAGE_THRESHOLD and motor_factors:
+            label, detail = motor_factors[0]
+            factors.append(ScoreFactor(factor=label, impact=detail))
+        elif value_adj != 0 and repair_cost < VALUE_LEVERAGE_THRESHOLD:
+            factors.append(
+                ScoreFactor(
+                    factor="Claim value leverage",
+                    impact=f"{_fmt_delta(value_adj)}: £{repair_cost:,.0f} claim value band applied",
+                )
+            )
+        else:
+            for label, detail in motor_factors:
+                if len(factors) >= 3:
+                    break
+                if not any(f.factor == label for f in factors):
+                    factors.append(ScoreFactor(factor=label, impact=detail))
+
+    if len(factors) < 3 and motor_adj != 0:
+        factors.append(
+            ScoreFactor(
+                factor="Motor profile total",
+                impact=f"{_fmt_delta(motor_adj)}: combined fuel, age, and mileage adjustments",
+            )
         )
-        for label, detail in motor_factors:
-            if len(factors) >= 3:
-                break
-            if not any(f.factor == label for f in factors):
-                factors.append(ScoreFactor(factor=label, impact=detail))
 
     return factors[:3]

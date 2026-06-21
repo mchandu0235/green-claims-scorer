@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Generate a larger synthetic UK claims CSV for demo and load testing."""
+"""Generate a random synthetic UK claims CSV (same schema as sample_claims.csv)."""
 
+from __future__ import annotations
+
+import argparse
 import csv
 import random
 from pathlib import Path
 
-OUTPUT = Path(__file__).resolve().parents[1] / "data" / "claims_large.csv"
-ROW_COUNT = 200
+OUTPUT = Path(__file__).resolve().parents[1] / "data" / "random_claims.csv"
+DEFAULT_COUNT = 30
 
 CITIES = [
     ("London", "SE1"),
@@ -45,63 +48,62 @@ MOTOR_ASSETS = [
 ]
 
 PROPERTY_ASSETS = [
-    ("Gas Boiler (24kW)", None, 2500, 5500, None, None),
-    ("Gas Boiler (30kW)", None, 3200, 6500, None, None),
-    ("Oil-fired Boiler", None, 2800, 4800, None, None),
-    ("Heat Pump", None, 4800, 9200, None, None),
-    ("Office HVAC (gas)", None, 28000, 55000, None, None),
-    ("Commercial Property", None, 85000, 420000, None, None),
-    ("Solar Panel Array", None, 9000, 22000, None, None),
+    ("Gas Boiler (24kW)", None, 2500, 5500),
+    ("Gas Boiler (30kW)", None, 3200, 6500),
+    ("Oil-fired Boiler", None, 2800, 4800),
+    ("Heat Pump", None, 4800, 9200),
+    ("Office HVAC (gas)", None, 28000, 55000),
+    ("Commercial Property", None, 85000, 420000),
+    ("Solar Panel Array", None, 9000, 22000),
 ]
 
 SETTLEMENTS = ["Repair", "Replace", "Write-off", "Rebuild"]
 
 
-def pick_asset():
+def pick_asset() -> dict:
     if random.random() < 0.55:
         asset, fuel, low, high, age_min, age_max = random.choice(MOTOR_ASSETS)
         return {
             "asset_type": asset,
             "fuel_type": fuel,
-            "repair_cost": round(random.uniform(low, high), 0),
+            "repair_cost": int(round(random.uniform(low, high), 0)),
             "vehicle_age_years": random.randint(age_min, age_max),
             "mileage": random.randint(15000, 165000),
         }
-    asset, fuel, low, high, _, _ = random.choice(PROPERTY_ASSETS)
+    asset, _fuel, low, high = random.choice(PROPERTY_ASSETS)
     return {
         "asset_type": asset,
         "fuel_type": "",
-        "repair_cost": round(random.uniform(low, high), 0),
+        "repair_cost": int(round(random.uniform(low, high), 0)),
         "vehicle_age_years": "",
         "mileage": "",
     }
 
 
-def main() -> None:
-    random.seed(42)
-    rows = []
-    for index in range(1, ROW_COUNT + 1):
+def generate_rows(count: int) -> list[dict[str, object]]:
+    rows: list[dict[str, object]] = []
+    for index in range(1, count + 1):
         city, outcode = random.choice(CITIES)
         asset = pick_asset()
-        settlement = random.choices(
-            SETTLEMENTS,
-            weights=[40, 25, 25, 10],
-            k=1,
-        )[0]
+        settlement = random.choices(SETTLEMENTS, weights=[40, 25, 25, 10], k=1)[0]
         rows.append(
             {
-                "claim_id": f"L{index:03d}",
+                "claim_id": f"R{index:03d}",
                 "asset_type": asset["asset_type"],
-                "repair_cost": int(asset["repair_cost"]),
+                "repair_cost": asset["repair_cost"],
                 "settlement_type": settlement,
                 "location": f"{city}, {outcode}",
                 "vehicle_age_years": asset["vehicle_age_years"],
                 "mileage": asset["mileage"],
-                "fuel_type": asset["fuel_type"] or "",
+                "fuel_type": asset["fuel_type"],
             }
         )
+    return rows
 
-    with OUTPUT.open("w", newline="", encoding="utf-8") as handle:
+
+def write_csv(rows: list[dict[str, object]], output: Path) -> None:
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with output.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(
             handle,
             fieldnames=[
@@ -119,7 +121,23 @@ def main() -> None:
         for row in rows:
             writer.writerow(row)
 
-    print(f"Wrote {ROW_COUNT} claims to {OUTPUT}")
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Generate random demo claims CSV")
+    parser.add_argument("--count", type=int, default=DEFAULT_COUNT, help="Number of claims (default: 30)")
+    parser.add_argument("--seed", type=int, default=None, help="Random seed (omit for different data each run)")
+    parser.add_argument("--output", type=Path, default=OUTPUT, help="Output CSV path")
+    args = parser.parse_args()
+
+    if args.count < 1:
+        raise SystemExit("count must be at least 1")
+
+    if args.seed is not None:
+        random.seed(args.seed)
+
+    rows = generate_rows(args.count)
+    write_csv(rows, args.output)
+    print(f"Wrote {len(rows)} claims to {args.output}")
 
 
 if __name__ == "__main__":

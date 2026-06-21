@@ -1,0 +1,31 @@
+claim_id,asset_type,repair_cost,settlement_type,location,vehicle_age_years,mileage,fuel_type
+R001,Electric Vehicle,22675,Write-off,"Norwich, NR1",3,51579,electric
+R002,Office HVAC (gas),30347,Replace,"Plymouth, PL1",,,
+R003,Petrol Car (2.0L),53450,Repair,"London, SE1",5,162127,petrol
+R004,Heat Pump,5770,Replace,"Norwich, NR1",,,
+R005,Gas Boiler (30kW),5504,Repair,"London, SE1",,,
+R006,Diesel Van,28923,Repair,"Manchester, M1",7,40353,diesel
+R007,Solar Panel Array,9565,Replace,"Liverpool, L1",,,
+R008,Heat Pump,5147,Repair,"London, E1",,,
+R009,Solar Panel Array,13701,Repair,"Norwich, NR1",,,
+R010,Petrol Car (2.0L),75938,Write-off,"London, SW1",6,76024,petrol
+R011,Electric Vehicle,32180,Repair,"Newcastle, NE1",3,112040,electric
+R012,Electric Vehicle,29017,Write-off,"Plymouth, PL1",3,155021,electric
+R013,Diesel Van,158470,Repair,"Birmingham, B1",9,161001,diesel
+R014,Solar Panel Array,9727,Write-off,"Cardiff, CF10",,,
+R015,Petrol Car (1.6L),11348,Repair,"Cardiff, CF10",12,97490,petrol
+R016,Electric Vehicle,25800,Repair,"Southampton, SO14",4,51603,electric
+R017,Electric Vehicle,27938,Repair,"Oxford, OX1",5,109895,electric
+R018,Petrol Car (1.6L),18703,Replace,"Manchester, M1",4,55066,petrol
+R019,Petrol Car (1.6L),13694,Replace,"Plymouth, PL1",12,137696,petrol
+R020,Gas Boiler (24kW),4541,Repair,"Oxford, OX1",,,
+R021,Solar Panel Array,17333,Repair,"Oxford, OX1",,,
+R022,Petrol Car (1.6L),21377,Rebuild,"Sheffield, S1",14,84045,petrol
+R023,Petrol Car (1.6L),20252,Replace,"Birmingham, B1",7,148080,petrol
+R024,Petrol Car (2.0L),56308,Replace,"Manchester, M1",5,99975,petrol
+R025,Solar Panel Array,19488,Repair,"London, E1",,,
+R026,Gas Boiler (24kW),2757,Replace,"Glasgow, G2",,,
+R027,Office HVAC (gas),48678,Repair,"London, SW1",,,
+R028,Gas Boiler (30kW),4075,Write-off,"Southampton, SO14",,,
+R029,Office HVAC (gas),48392,Write-off,"Sheffield, S1",,,
+R030,Electric Vehicle,29048,Replace,"Belfast, BT1",5,150679,electric

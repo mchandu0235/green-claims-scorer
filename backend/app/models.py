@@ -81,6 +81,7 @@ class ScoredClaim(BaseModel):
     settlement_co2_options: list[SettlementCo2Option]
     score_factors: list[ScoreFactor]
     classification_source: str
+    score_source: str = "rules"
     external_enrichment: Optional[ExternalEnrichment] = None
 
 
@@ -107,6 +108,22 @@ class PortfolioSummary(BaseModel):
     reduction_potential_pct: float
 
 
+class ValidationReport(BaseModel):
+    before_errors: list[str] = Field(default_factory=list)
+    before_warnings: list[str] = Field(default_factory=list)
+    after_errors: list[str] = Field(default_factory=list)
+    after_warnings: list[str] = Field(default_factory=list)
+    passed: bool = True
+
+
+class ImportFromApiRequest(BaseModel):
+    url: str = Field(min_length=8, description="HTTP(S) URL returning a JSON claims array")
+    api_token: Optional[str] = Field(
+        default=None,
+        description="Optional Bearer token sent as Authorization header",
+    )
+
+
 class ScoreResponse(BaseModel):
     claims: list[ScoredClaim]
     summary: PortfolioSummary
@@ -114,3 +131,4 @@ class ScoreResponse(BaseModel):
     ollama_available: bool
     external_data_enabled: bool = False
     external_sources_available: dict[str, bool] = Field(default_factory=dict)
+    validation: Optional[ValidationReport] = None
